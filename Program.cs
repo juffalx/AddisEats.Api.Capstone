@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AddisEats.Api.Middleware;
+using AddisEats.Api.Services;
 using AddisEats.Api.Services.MenuItemService;
 using AddisEats.Api.Services.OrderService;
 using AddisEats.Api.Services.RestaurantService;
@@ -25,6 +26,7 @@ builder.Services.AddScoped<IRestaurantService, RestaurantService>();
 builder.Services.AddScoped<IMenuItemService, MenuItemService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<AsyncActionFilter>();
+builder.Services.AddScoped<PasswordService>();
 
 builder.Services.AddControllers(options =>
 {
