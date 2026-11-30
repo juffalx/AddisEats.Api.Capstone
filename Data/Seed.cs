@@ -1,5 +1,6 @@
 
 namespace AddisEats.Data;
+
 using AddisEats.Api.Models;
 public static class Seed
 {
@@ -24,7 +25,7 @@ public static class Seed
     new Restaurant(){ Id = 11, Name = "Megenagna Shawarma & Pizza", Area = "Megenagna", DeliveryFeeEtb = 80.00m, Cuisine = "Fast Food", Rating = 4.4, EstimatedMinutes = 25 },
     new Restaurant(){ Id = 12, Name = "Zema Terrace & Cafe", Area = "Megenagna", DeliveryFeeEtb = 95.00m, Cuisine = "Cafe & Grill", Rating = 4.6, EstimatedMinutes = 35 }
 };
-    
 
 
+    public static List<User> allUsers = new();
 }

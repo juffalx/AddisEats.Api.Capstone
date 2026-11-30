@@ -1,7 +1,9 @@
+using AddisEats.Data;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Models;
 using AddisEats.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace AddisEats.Api.Controllers;
 
@@ -29,11 +31,32 @@ public class AuthController : ControllerBase
             user,
             request.Password
         );
-
+        Seed.allUsers.Add(user);
         return StatusCode(201, new
         {
             user.PhoneNumber,
             user.Role
         });
+    }
+
+    [HttpPost("login")]
+    public ActionResult Login(LoginRequest request)
+    {
+        var user = Seed.allUsers.FirstOrDefault(
+            u => u.PhoneNumber == request.PhoneNumber
+        );
+
+        if (user == null)
+            return Unauthorized("Invalid phone number or password");
+
+        var isValid = _passwordService.VerifyPassword(
+            user,
+            request.Password
+        );
+
+        if (!isValid)
+            return Unauthorized("Invalid phone number or password");
+
+        return Ok("Login successful");
     }
 }
