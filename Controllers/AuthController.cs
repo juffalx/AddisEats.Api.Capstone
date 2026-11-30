@@ -13,9 +13,14 @@ public class AuthController : ControllerBase
 {
     private readonly PasswordService _passwordService;
 
-    public AuthController(PasswordService passwordService)
+    private readonly JwtService _jwtService;
+
+    public AuthController(
+        PasswordService passwordService,
+        JwtService jwtService)
     {
         _passwordService = passwordService;
+        _jwtService = jwtService;
     }
 
     [HttpPost("register")]
@@ -57,6 +62,13 @@ public class AuthController : ControllerBase
         if (!isValid)
             return Unauthorized("Invalid phone number or password");
 
-        return Ok("Login successful");
+        var accessToken = _jwtService.GenerateAccessToken(user);
+
+        return Ok(new
+        {
+            accessToken,
+            tokenType = "Bearer",
+            expiresIn = 900
+        });
     }
 }

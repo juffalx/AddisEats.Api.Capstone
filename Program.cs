@@ -27,6 +27,7 @@ builder.Services.AddScoped<IMenuItemService, MenuItemService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<AsyncActionFilter>();
 builder.Services.AddScoped<PasswordService>();
+builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddControllers(options =>
 {
