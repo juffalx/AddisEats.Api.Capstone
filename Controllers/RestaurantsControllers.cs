@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Services.RestaurantService;
 using AddisEats.Api.Mappers;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
+[Authorize(Roles = "Customer")]
 [ApiController]
 [Route("api/v1/controllers")]
 
@@ -17,9 +19,9 @@ public class RestaurantController : ControllerBase
         _restaurantService = restaurantService;
     }
     [HttpGet]
-    public ActionResult<RestaurantDTO> GetAll( [FromQuery] RestaurantQueryDTO query )
+    public ActionResult<RestaurantDTO> GetAll([FromQuery] RestaurantQueryDTO query)
     {
-        var result =  _restaurantService.GetAll(query);
+        var result = _restaurantService.GetAll(query);
         if (result == null)
         {
             return NotFound();
@@ -29,15 +31,15 @@ public class RestaurantController : ControllerBase
     }
 
     [HttpGet("{id:int}")] // Add contrains
-    public ActionResult<RestaurantDTO>  GetById(int id)
+    public ActionResult<RestaurantDTO> GetById(int id)
     {
         var result = _restaurantService.GetById(id);
         if (result == null)
         {
-         return NotFound();   
+            return NotFound();
         }
 
-       var finalResult =  result.ToDTOs();
-       return Ok(finalResult);
+        var finalResult = result.ToDTOs();
+        return Ok(finalResult);
     }
 }

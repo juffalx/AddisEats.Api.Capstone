@@ -3,10 +3,12 @@ using AddisEats.Api.Common;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Mappers;
 using AddisEats.Api.Services.OrderService;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
 
+[Authorize(Roles = "Customer")]
 [ApiController]
 [Route("api/v1/orders")]
 public class OrdersController : ControllerBase
