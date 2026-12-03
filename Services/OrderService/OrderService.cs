@@ -40,7 +40,7 @@ public class OrderService : IOrderService
         return Result<Order>.Ok(result);
     }
 
-    public Result<Order> CreateOrder(CreateOrderRequest query)
+    public Result<Order> CreateOrder(CreateOrderRequest query, string PhoneNumbers)
     {
         MenuItem? menuItem = _menuItemService.GetById(query.MenuItemId);
 
@@ -60,7 +60,7 @@ public class OrderService : IOrderService
             RestaurantId = query.RestaurantId,
             CustomerName = query.CustomerName,
             DeliveryAddress = query.DeliveryAddress,
-            CustomerPhone = query.CustomerPhone,
+            CustomerPhone = PhoneNumbers,
             MenuItemId = query.MenuItemId,
             Quantity = query.Quantity,
             TotalAmount = totalAmount
