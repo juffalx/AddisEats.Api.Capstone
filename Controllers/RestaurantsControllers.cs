@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
-[Authorize(Roles = "Customer")]
+[AllowAnonymous]
 [ApiController]
-[Route("api/v1/controllers")]
+[Route("api/v1/restaurant")]
 
 public class RestaurantController : ControllerBase
 {

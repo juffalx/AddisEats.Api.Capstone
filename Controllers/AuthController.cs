@@ -3,6 +3,7 @@ using AddisEats.Api.DTOs;
 using AddisEats.Api.Models;
 using AddisEats.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace AddisEats.Api.Controllers;
@@ -22,7 +23,7 @@ public class AuthController : ControllerBase
         _passwordService = passwordService;
         _jwtService = jwtService;
     }
-
+    [AllowAnonymous]
     [HttpPost("register")]
     public ActionResult Register(RegisterRequest request)
     {
@@ -43,7 +44,7 @@ public class AuthController : ControllerBase
             user.Role
         });
     }
-
+    [AllowAnonymous]
     [HttpPost("login")]
     public ActionResult Login(LoginRequest request)
     {
