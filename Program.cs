@@ -139,6 +139,8 @@ app.UseCors("frontend");
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
 app.UseAuthentication();
 
 app.UseAuthorization();
