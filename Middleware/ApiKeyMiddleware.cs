@@ -21,7 +21,7 @@ public class ApiKeyMiddleware
             return;
         }
         // some logic
-            await _next(context);
-        
+        await _next(context);
+
     }
 }
