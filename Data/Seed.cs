@@ -6,8 +6,7 @@ public static class Seed
 {
     public static List<Restaurant> allRestaurant = new()
     {
-    new Restaurant(){ Id = 1, Name = "Yod Abyssinia Traditional Restaurant", Area = "Bole", DeliveryFeeEtb = 120.00m, Cuisine = "Ethiopian", Rating = 4.8, EstimatedMinutes = 35 },
-    new Restaurant(){ Id = 2, Name = "Sishu Burger & Grill", Area = "Bole", DeliveryFeeEtb = 110.00m, Cuisine = "Burgers", Rating = 4.7, EstimatedMinutes = 30 },
+    new Restaurant(){Id = 1,Name = "Yod Abyssinia Traditional Restaurant",Area = "Bole",DeliveryFeeEtb = 120.00m,Cuisine = "Ethiopian",Rating = 4.8,EstimatedMinutes = 35,OwnerAddress = "0910203040"},    new Restaurant(){ Id = 2, Name = "Sishu Burger & Grill", Area = "Bole", DeliveryFeeEtb = 110.00m, Cuisine = "Burgers", Rating = 4.7, EstimatedMinutes = 30 },
     new Restaurant(){ Id = 3, Name = "2000 Habesha Cultural Restaurant", Area = "Bole", DeliveryFeeEtb = 130.00m, Cuisine = "Ethiopian", Rating = 4.6, EstimatedMinutes = 40 },
 
     // Piassa

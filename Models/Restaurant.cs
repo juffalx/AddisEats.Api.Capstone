@@ -13,4 +13,7 @@ public class Restaurant
     public int EstimatedMinutes { get; set; }
     public bool IsActive { get; set; }
     public string OwnerAddress { get; set; } = "";
+    public string? MenuPhotoStoredName { get; set; }
+    public string? MenuPhotoContentType { get; set; }
+    public string? MenuPhotoOriginalName { get; set; }
 }

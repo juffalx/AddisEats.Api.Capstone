@@ -13,6 +13,7 @@ using System.Text;
 using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
+using AddisEats.Api.Services.FileStorage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -84,6 +85,7 @@ builder.Services.AddScoped<AsyncActionFilter>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<IAuthorizationHandler, OrderOwnerHandler>();
+builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
 
 builder.Services.AddControllers(options =>
 {
