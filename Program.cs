@@ -14,6 +14,7 @@ using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
 using AddisEats.Api.Services.FileStorage;
+using AddisEats.Api.Notifications;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -86,7 +87,10 @@ builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<IAuthorizationHandler, OrderOwnerHandler>();
 builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
-
+builder.Services.AddScoped<IEmailSender, FileEmailSender>();
+builder.Services.AddSingleton<ITemplateRenderer, TemplateRenderer>();
+builder.Services.AddSingleton<IEventBus, InProcessEventBus>();
+builder.Services.AddScoped<IEventHandler<OrderPlaced>, OrderPlacedEmailHandler>();
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();

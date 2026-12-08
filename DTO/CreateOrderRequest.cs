@@ -1,4 +1,5 @@
 
+using System.ComponentModel.DataAnnotations;
 using AddisEats.Api.Validations;
 
 namespace AddisEats.Api.DTOs;
@@ -44,4 +45,12 @@ public class CreateOrderRequest
     /// Example: 2
     /// </summary>
     public int Quantity { get; set; }
+
+
+    /// <summary>
+    ///     Get or Sets the Email
+    /// </summary>
+    /// <example>Mame@Email.com</example>
+    [EmailAddress]
+    public string CustomerEmail { get; set; } = string.Empty;
 }

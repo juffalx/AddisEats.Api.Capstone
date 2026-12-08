@@ -4,6 +4,7 @@ using System.Linq;
 using AddisEats.Api.Common;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Models;
+using AddisEats.Api.Notifications;
 using AddisEats.Api.Services.MenuItemService;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,10 +18,16 @@ public class OrderService : IOrderService
 
     private readonly IMenuItemService _menuItemService;
 
-    public OrderService(IMenuItemService menuItemService, ILogger<OrderService> logger)
+    private readonly IEventBus _events;
+
+    public OrderService(
+        IMenuItemService menuItemService,
+        ILogger<OrderService> logger,
+        IEventBus events)
     {
         _menuItemService = menuItemService;
         _logger = logger;
+        _events = events;
     }
     public Result<Order> GetById(int id)
     {
@@ -63,10 +70,14 @@ public class OrderService : IOrderService
             CustomerPhone = PhoneNumbers,
             MenuItemId = query.MenuItemId,
             Quantity = query.Quantity,
-            TotalAmount = totalAmount
+            TotalAmount = totalAmount,
+            CustomerEmail = query.CustomerEmail,
+            PlacedOnUtc = DateTime.UtcNow,
         };
 
         _order.Add(result);
+        
+        _events.Raise(new OrderPlaced(result.Id));
 
         _logger.LogInformation(
     "Order {OrderId} created with total {TotalAmount}",
