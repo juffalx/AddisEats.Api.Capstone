@@ -15,4 +15,5 @@ public class Order
     public decimal TotalAmount { get; set; }
     public string CustomerEmail { get; set; } = string.Empty;
     public DateTime PlacedOnUtc { get; set; }
+    public OrderStatus Status { get; set; } = OrderStatus.Placed;
 }

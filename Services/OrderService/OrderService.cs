@@ -76,7 +76,7 @@ public class OrderService : IOrderService
         };
 
         _order.Add(result);
-        
+
         _events.Raise(new OrderPlaced(result.Id));
 
         _logger.LogInformation(
@@ -85,5 +85,29 @@ public class OrderService : IOrderService
     result.TotalAmount);
 
         return Result<Order>.Ok(result);
+    }
+
+    public Result<Order> UpdateStatus(int id, OrderStatus status)
+    {
+        Order? order = _order.FirstOrDefault(o => o.Id == id);
+
+        if (order is null)
+        {
+            return Result<Order>.Fail(
+                "ORDER_NOT_FOUND",
+                "Order was not found.",
+                404);
+        }
+
+        order.Status = status;
+
+        _events.Raise(new OrderStatusChanged(order.Id, order.Status));
+
+        _logger.LogInformation(
+            "Order {OrderId} status changed to {Status}",
+            order.Id,
+            order.Status);
+
+        return Result<Order>.Ok(order);
     }
 }

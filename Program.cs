@@ -16,6 +16,7 @@ using AddisEats.Api.Authorization;
 using AddisEats.Api.Services.FileStorage;
 using AddisEats.Api.Notifications;
 using AddisEats.Api.Hubs;
+using AddisEats.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,6 +92,7 @@ builder.Services.AddSingleton<ITemplateRenderer, TemplateRenderer>();
 builder.Services.AddSingleton<IEventBus, InProcessEventBus>();
 builder.Services.AddScoped<IEventHandler<OrderPlaced>, OrderPlacedEmailHandler>();
 builder.Services.AddSignalR();
+builder.Services.AddScoped<IEventHandler<OrderStatusChanged>, OrderStatusChangedHubHandler>();
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();
@@ -126,6 +128,21 @@ builder.WebHost.ConfigureKestrel(options =>
 
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var passwords = scope.ServiceProvider.GetRequiredService<PasswordService>();
+
+    var owner = new User
+    {
+        PhoneNumber = "0910203040",
+        Role = UserRole.Restaurant
+    };
+    owner.PasswordHash = passwords.HashPassword(owner, "Restaurant#123");
+
+    Seed.allUsers.Add(owner);
+}
 
 // Custom middleware
 app.UseMiddleware<CorreletionIdMiddleware>();
