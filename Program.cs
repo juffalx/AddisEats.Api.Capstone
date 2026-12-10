@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
 using AddisEats.Api.Services.FileStorage;
 using AddisEats.Api.Notifications;
+using AddisEats.Api.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,9 +54,7 @@ var jwtOptions = builder.Configuration
     .GetSection("Jwt")
     .Get<JwtOptions>()!;
 
-builder.Services
-    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -91,6 +90,7 @@ builder.Services.AddScoped<IEmailSender, FileEmailSender>();
 builder.Services.AddSingleton<ITemplateRenderer, TemplateRenderer>();
 builder.Services.AddSingleton<IEventBus, InProcessEventBus>();
 builder.Services.AddScoped<IEventHandler<OrderPlaced>, OrderPlacedEmailHandler>();
+builder.Services.AddSignalR();
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();
@@ -164,6 +164,8 @@ app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.MapHub<OrderHub>("/hubs/orders");
 
 app.MapControllers();
 
