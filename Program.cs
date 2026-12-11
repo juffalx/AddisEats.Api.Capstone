@@ -108,8 +108,9 @@ builder.Services.AddHttpClient<HostedAiClient>((sp, c) =>
         c.DefaultRequestHeaders.Authorization =
             new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", o.ApiKey);
 });
-builder.Services.AddScoped<IAiClient>(sp => sp.GetRequiredService<HostedAiClient>());
-builder.Services.AddControllers(options =>
+builder.Services.AddScoped<FakeAiClient>();
+builder.Services.AddScoped<IAiClient, SwitchableAiClient>();   // the flag lives here
+builder.Services.AddScoped<IEventHandler<ComplaintRaised>, ComplaintRaisedHandler>(); builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();
 })

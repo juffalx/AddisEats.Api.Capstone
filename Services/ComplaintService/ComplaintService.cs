@@ -1,3 +1,4 @@
+using AddisEats.Api.Ai;
 using AddisEats.Api.Common;
 using AddisEats.Api.Models;
 using AddisEats.Api.Notifications;
@@ -55,6 +56,20 @@ public class ComplaintService : IComplaintService
             return found is null
                 ? Result<Complaint>.Fail("COMPLAINT_NOT_FOUND", "Complaint was not found.", 404)
                 : Result<Complaint>.Ok(found);
+        }
+    }
+
+    public void ApplyClassification(int id, Classification classification, string queue, bool needsReview)
+    {
+        lock (_lock)
+        {
+            var found = _complaints.FirstOrDefault(c => c.Id == id);
+            if (found is null) return;
+
+            found.Category = classification.Category;
+            found.Confidence = classification.Confidence;
+            found.Queue = queue;
+            found.NeedsReview = needsReview;
         }
     }
 }
