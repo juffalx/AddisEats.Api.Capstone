@@ -39,10 +39,13 @@ public class ComplaintRaisedHandler : IEventHandler<ComplaintRaised>
             return;
         }
 
-        var queue = QueueRouter.Route(result.Value!, suspicious: false);
-        _complaints.ApplyClassification(complaint.Id, result.Value!, queue, needsReview: false);
+        var suspicious = InjectionHeuristics.LooksLikeInjection(complaint.Text);
+        var queue = QueueRouter.Route(result.Value!, suspicious);
 
-        _logger.LogInformation("Complaint classified as {Category} ({Confidence}), routed to {Queue}",
-            result.Value!.Category, result.Value.Confidence, queue);
+        _complaints.ApplyClassification(complaint.Id, result.Value!, queue, needsReview: suspicious);
+
+        _logger.LogInformation(
+            "Complaint classified as {Category} ({Confidence}), routed to {Queue}, suspicious={Suspicious}",
+            result.Value!.Category, result.Value.Confidence, queue, suspicious);
     }
 }
