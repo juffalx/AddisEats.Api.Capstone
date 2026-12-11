@@ -17,6 +17,7 @@ using AddisEats.Api.Services.FileStorage;
 using AddisEats.Api.Notifications;
 using AddisEats.Api.Hubs;
 using AddisEats.Data;
+using AddisEats.Api.Services.ComplaintService;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -93,6 +94,8 @@ builder.Services.AddSingleton<IEventBus, InProcessEventBus>();
 builder.Services.AddScoped<IEventHandler<OrderPlaced>, OrderPlacedEmailHandler>();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<IEventHandler<OrderStatusChanged>, OrderStatusChangedHubHandler>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IComplaintService, ComplaintService>();
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();
