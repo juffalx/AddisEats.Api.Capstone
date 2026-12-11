@@ -181,9 +181,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
 {
-    app.UseHsts();
+    app.MapPost("/dev/ai/parse", (ParseProbe p) =>
+        Results.Ok(AiResponseParser.Parse(p.Raw))).AllowAnonymous();
 }
 
 app.UseHttpsRedirection();
