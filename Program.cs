@@ -18,6 +18,7 @@ using AddisEats.Api.Notifications;
 using AddisEats.Api.Hubs;
 using AddisEats.Data;
 using AddisEats.Api.Services.ComplaintService;
+using AddisEats.Api.Ai;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -96,6 +97,18 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<IEventHandler<OrderStatusChanged>, OrderStatusChangedHubHandler>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IComplaintService, ComplaintService>();
+builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
+
+builder.Services.AddHttpClient<HostedAiClient>((sp, c) =>
+{
+    var o = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value;
+    c.BaseAddress = new Uri(string.IsNullOrWhiteSpace(o.BaseUrl) ? "http://localhost/" : o.BaseUrl);
+    c.Timeout = TimeSpan.FromSeconds(o.TimeoutSeconds);
+    if (!string.IsNullOrWhiteSpace(o.ApiKey))
+        c.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", o.ApiKey);
+});
+builder.Services.AddScoped<IAiClient>(sp => sp.GetRequiredService<HostedAiClient>());
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AsyncActionFilter>();
