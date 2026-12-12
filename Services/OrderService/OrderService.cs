@@ -64,7 +64,8 @@ public class OrderService : IOrderService
 
         Order result = new()
         {
-            Id = Interlocked.Increment(ref _nextId)            RestaurantId = query.RestaurantId,
+            Id = Interlocked.Increment(ref _nextId),
+            RestaurantId = query.RestaurantId,
             CustomerName = query.CustomerName,
             DeliveryAddress = query.DeliveryAddress,
             CustomerPhone = PhoneNumbers,
