@@ -19,6 +19,7 @@ using AddisEats.Api.Hubs;
 using AddisEats.Data;
 using AddisEats.Api.Services.ComplaintService;
 using AddisEats.Api.Ai;
+using AddisEats.Api.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -97,6 +98,11 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<IEventHandler<OrderStatusChanged>, OrderStatusChangedHubHandler>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IComplaintService, ComplaintService>();
+builder.Services.AddSingleton<IJobQueue, JobQueue>();
+builder.Services.AddHostedService<NotificationWorker>();
+
+// Jobs may call a slow provider. The default grace period is 5 seconds.
+builder.Services.Configure<HostOptions>(o => o.ShutdownTimeout = TimeSpan.FromSeconds(30));
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
 
 builder.Services.AddHttpClient<HostedAiClient>((sp, c) =>

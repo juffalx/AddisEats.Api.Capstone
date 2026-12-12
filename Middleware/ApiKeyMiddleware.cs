@@ -20,7 +20,6 @@ public class ApiKeyMiddleware
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
-        // some logic
         await _next(context);
 
     }
