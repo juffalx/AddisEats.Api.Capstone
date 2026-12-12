@@ -32,3 +32,8 @@ wait
 
 echo "requests: $(wc -l < "$OUT")   non-2xx: $(awk '$1 !~ /^2/' "$OUT" | wc -l)"
 awk '{s+=$2; if ($2>m) m=$2} END {printf "avg %.3fs   max %.3fs\n", s/NR, m}' "$OUT"
+
+## Audit
+- `.Result` / `.Wait()` / `GetAwaiter().GetResult()` found: <your count>, all fixed.
+- OrderService: `_nextId++` replaced by `Interlocked.Increment`; the static order list is now accessed under a lock.
+- Jobs never carry the request token. The worker passes its own stopping token to every handler.

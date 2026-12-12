@@ -204,8 +204,28 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
-app.MapHub<OrderHub>("/hubs/orders");
-
 app.MapControllers();
 
+app.MapHub<OrderHub>("/hubs/orders");
+
+app.MapPost("/dev/jobs/trap", (IJobQueue queue, ILogger<Program> log, CancellationToken requestToken) =>
+{
+    // WRONG: captures the REQUEST token inside the job.
+    queue.TryEnqueue(new Job("trap-wrong", async (sp, stopping) =>
+    {
+        await Task.Delay(500, CancellationToken.None);
+        log.LogWarning("WRONG: request token cancelled? {Cancelled}", requestToken.IsCancellationRequested);
+        requestToken.ThrowIfCancellationRequested();
+        log.LogInformation("WRONG job finished");
+    }));
+
+    // RIGHT: uses the token the worker passes in.
+    queue.TryEnqueue(new Job("trap-right", async (sp, stopping) =>
+    {
+        await Task.Delay(500, stopping);
+        log.LogInformation("RIGHT: worker token cancelled? {Cancelled}", stopping.IsCancellationRequested);
+    }));
+
+    return Results.Accepted();
+}).AllowAnonymous();
 app.Run();

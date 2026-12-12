@@ -13,12 +13,13 @@ namespace AddisEats.Api.Services.OrderService;
 public class OrderService : IOrderService
 {
     private static readonly List<Order> _order = new();
-    private static int _nextId = 1;
+    private static int _nextId = 0;
     private readonly ILogger<OrderService> _logger;
 
     private readonly IMenuItemService _menuItemService;
 
     private readonly IEventBus _events;
+    private static readonly object _gate = new();
 
     public OrderService(
         IMenuItemService menuItemService,
@@ -63,8 +64,7 @@ public class OrderService : IOrderService
 
         Order result = new()
         {
-            Id = _nextId++,
-            RestaurantId = query.RestaurantId,
+            Id = Interlocked.Increment(ref _nextId)            RestaurantId = query.RestaurantId,
             CustomerName = query.CustomerName,
             DeliveryAddress = query.DeliveryAddress,
             CustomerPhone = PhoneNumbers,
