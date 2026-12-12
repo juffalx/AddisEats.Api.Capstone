@@ -76,7 +76,17 @@ public class LocalFileStorage : IFileStorage
 
         return Task.CompletedTask;
     }
+    public Task<IReadOnlyList<StoredFileInfo>> ListAsync(CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
 
+        IReadOnlyList<StoredFileInfo> files = new DirectoryInfo(_rootPath)
+            .EnumerateFiles()
+            .Select(f => new StoredFileInfo(f.Name, f.LastWriteTimeUtc))
+            .ToList();
+
+        return Task.FromResult(files);
+    }
     private string GetSafePath(string storedName)
     {
         string fullPath = Path.GetFullPath(

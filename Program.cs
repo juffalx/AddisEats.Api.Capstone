@@ -100,11 +100,9 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IComplaintService, ComplaintService>();
 builder.Services.AddSingleton<IJobQueue, JobQueue>();
 builder.Services.AddHostedService<NotificationWorker>();
-
-// Jobs may call a slow provider. The default grace period is 5 seconds.
 builder.Services.Configure<HostOptions>(o => o.ShutdownTimeout = TimeSpan.FromSeconds(30));
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
-
+builder.Services.AddHostedService<OrphanedFileSweeper>();
 builder.Services.AddHttpClient<HostedAiClient>((sp, c) =>
 {
     var o = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value;
