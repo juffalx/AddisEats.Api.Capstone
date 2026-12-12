@@ -1,3 +1,5 @@
+using AddisEats.Api.Services.OrderService;
+
 namespace AddisEats.Api.Jobs;
 
 public class NotificationWorker : BackgroundService
@@ -5,13 +7,15 @@ public class NotificationWorker : BackgroundService
     private readonly IJobQueue _queue;
     private readonly IServiceScopeFactory _scopes;   // singleton-safe, unlike scoped services
     private readonly ILogger<NotificationWorker> _logger;
+    private readonly IOrderService _order;
 
     public NotificationWorker(
-        IJobQueue queue, IServiceScopeFactory scopes, ILogger<NotificationWorker> logger)
+        IOrderService orders, IJobQueue queue, IServiceScopeFactory scopes, ILogger<NotificationWorker> logger)
     {
         _queue = queue;
         _scopes = scopes;
         _logger = logger;
+        _order = orders;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stopping)
