@@ -38,9 +38,9 @@ public class RestaurantController : ControllerBase
             return NotFound();
         }
 
-        result.Select(r => r.ToDTOs()).ToList();
+        var dtos = result.Select(r => r.ToDTOs()).ToList();
 
-        return Ok(result);
+        return Ok(dtos);
     }
 
     // GET: api/v1/restaurant/{id}
@@ -52,12 +52,10 @@ public class RestaurantController : ControllerBase
 
         if (result == null)
         {
-            return NotFound();
+            return NotFound(new { code = "RESTAURANT_NOT_FOUND", message = "Restaurant was not found." });
         }
 
-        var finalResult = result.ToDTOs();
-
-        return Ok(finalResult);
+        return Ok(result.ToDTOs());
     }
 
     // POST: api/v1/restaurant/{id}/menu-photo
@@ -229,4 +227,8 @@ public class RestaurantController : ControllerBase
             enableRangeProcessing: true
         );
     }
+
+    [AllowAnonymous]
+    [HttpGet("{*anything}")]
+    public IActionResult NotFoundCatchAll() => NotFound();
 }

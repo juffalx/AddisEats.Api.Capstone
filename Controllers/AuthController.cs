@@ -37,7 +37,16 @@ public class AuthController : ControllerBase
             user,
             request.Password
         );
-        Seed.allUsers.Add(user);
+        var existing = Seed.allUsers.FirstOrDefault(u => u.PhoneNumber == request.PhoneNumber);
+        if (existing != null)
+        {
+            existing.PasswordHash = user.PasswordHash;
+            user = existing;
+        }
+        else
+        {
+            Seed.allUsers.Add(user);
+        }
         return StatusCode(201, new
         {
             user.PhoneNumber,
