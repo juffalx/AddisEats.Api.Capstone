@@ -963,3 +963,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+.postman/
+postman/
